@@ -1,0 +1,29 @@
+{%extends "index.html"%}
+{%block content%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>welcome this page{{get_name}}</h1>
+
+<button><a href="{{url_for('index')}}" style="text-decoration: none;">Back</a></button>
+
+{% for i in get_data %}
+    {% if i|length == 3 %}
+        <p style="color: aqua;">India {{ i }}</p>
+    {% elif i|length == 4 %}
+        <p style="color: blue;">US {{ i }}</p>
+    {% elif i|length == 5 %}
+        <p style="color: orchid;">Mexico {{ i }}</p>
+
+    {% else%}
+       <p style="color: brown;">Not</p>
+    {% endif %}
+{% endfor %}
+</body>
+</html>
+{%endblock%}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width={device-width}, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+  <form action="{{ url_for('add_task') }}" method="POST" class="d-flex mb-3">
+
+        <input type="text" name="title" class="form-control" placeholder="Enter new task" required>
+        <button type="submit" class="btn btn-primary ms-2">Add</button>
+        
+</form>
+
+
+
+
+<table border="1">
+<tr><th colspan="4">all tasks</th></tr>
+{%for i in a%}
+
+<tr>
+
+<td>{{i.title}} </td>
+<td>{{i.completed}}</td>
+ {% if not i.completed%}
+           <td ><a href="{{url_for('update',id=i.id)}}" style="text-decoration: none;">completed</a></td> 
+            {%endif%}
+            
+        
+       <td><a href="{{url_for('delete',id=i.id)}}" style="text-decoration: none;">deleted</a></td> 
+{%endfor%}
+
+</tr>
+</table>
+ <button><a href="{{url_for('logout')}}">Logout</a></button>
+    </div>
+</body>
+</html>

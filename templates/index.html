@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><style>
+        a{
+            text-decoration: none;
+        }
+        body{
+           
+            text-align: center;
+            margin: 50px;
+            
+            
+            
+            
+        }
+        button:hover{
+            background-color: aqua;
+            border: 5px solid blueviolet;
+           
+
+            
+        }
+        button{
+            
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+   {# <!--<h1>welcome </h1>
+    <button><a href="{{url_for('home',names='Divya',number=120)}}">Home</a></button>
+    <button><a href="{{url_for('about',names='anu')}}">About</a></button>
+    <button><a href="{{url_for('contact',number=23.23)}}">Contact</a></button>
+    <button><a href="{{url_for('login',file='C:\\Users\\Sive kumar Ravi\\OneDrive\\Documents\\anu.html')}}">Login</a></button>
+    <button><a href="{{url_for('mark')}}"> marks</a></button>
+    <button><a href="{{url_for('user')}}">Reg</a></button>--> #}
+    {%block content%}
+    {% endblock%}
+
+ {# <!--<button><a href="{{url_for('display')}}">display</a></button>-->#}
+  <a href="{{url_for('mainlogin')}}"><button>reg</button></a>
+
+</body>
+</html>

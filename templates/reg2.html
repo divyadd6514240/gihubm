@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        label{
+            width: 100px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <form action="{{url_for('add2')}}" method="POST">
+    <fieldset>
+        <legend>Registration form</form></legend>
+
+        <label for="user" >id</label>
+        <input type="text" required="User name" id="user" name='id'  placeholder="Enter User Name"><br><br>
+
+        <label for="pass">Phone number</label>
+        <input id="pass" name='ph_no'><br><br>
+
+        <label for="rpass">roll_No</label>
+        <input id="rpass" name="roll_no"><br><br>
+        <button type="submit">Submit</button>
+        
+        </body>
+        </html>

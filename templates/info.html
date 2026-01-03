@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{{url_for('create')}}" method="POST">
+    <fieldset>
+        <legend>Registration form</legend>
+        <label >id</label>
+        <input  name='id'  ><br><br>
+
+        <label >title</label>
+        <input name='title'><br><br>
+
+    
+        <button type="submit">Submit</button>
+
+        </form>
+
+
+        <ol>
+            {% for get in get_data%}
+        <li>
+            {{get.title}}
+            {% if not get.completed%}
+            <a href="{{url_for('update',id=get.id)}}">completed</a>
+            {%endif%}
+            
+        
+        <a href="{{url_for('delete',id=get.id)}}">deleted</a>
+        </li>
+        {%endfor%}
+        </ol>
+</body>
+</html>

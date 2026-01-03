@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <table border="2">
+        <tr>
+            <th>id</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th colspan="2"></th>
+        </tr>
+            {%for i,j,k,l in get_data%}
+        <tr>
+            <td>{{i}}</td>    
+            <td>{{j}}</td>  
+            <td>{{k}}</td> 
+            <td>{{l}}</td>  
+        
+
+            <td colspan="2"> <button><a href="{{url_for('update',id=i )}}" style="text-decoration: none;">Edit </a></button>   
+                 <button><a href="{{url_for('delete', id=i)}}" style="text-decoration: none;">Delete</a></button></td>  
+
+            {%endfor%}     
+                            
+        </tr>
+        <tr>
+            <td><button><a href="{{url_for('add')}}" style="text-decoration: none;"> ADD</a></button></td></tr>
+        
+  
+    </table>
+    
+</body>
+</html>

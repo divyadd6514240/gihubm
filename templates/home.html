@@ -1,0 +1,33 @@
+{%extends "index.html"%}
+{%block content%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1 style="color: aqua; text-shadow: 2px 2px red;"  >Hello Welcome {{get_in}}</h1>
+    <h2 style="color: black; text-shadow: 2px 5px white;">hi</h2>
+    <p style="color: blue;">this is html file </p>
+    <p class="hi">today class is how to connect html file</p>
+
+    
+    <h2 >ALL</h2>
+    <ol class="l">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JS</li>
+        <li>Flask</li>
+    </ol>
+    <h1>hello{{get_data}}</h1>
+    <button><a href="" style="text-decoration:none;"> Back</a></button>
+    
+    
+    
+</body>
+</html>
+{% endblock%}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks</title>
+</head>
+<body>
+
+{% if get_sub %}
+    <h1>Student Marks</h1>
+
+    <table border="3" cellpadding="10" cellspacing="0">
+        <tr>
+            <th>Subjects</th>
+            <th>Marks</th>
+            <th>Grade</th>
+        </tr>
+
+        {% for subject, mark in get_sub.items() %}
+        <tr>
+            <td>{{ subject }}</td>
+            <td>{{ mark }}</td>
+
+            {% if mark >= 90 %}
+                <td style="color:green;">GRADE A</td>
+            {% elif mark >= 80 %}
+                <td style="color:blue;">GRADE B</td>
+            {% else %}
+                <td style="color:red;">GRADE C</td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+
+        {% if get_result %}
+        <tr>
+            <td><a href="{{url_for('total')}}" style="text-decoration: none;" ><strong>Total Result</strong></td>
+            <td colspan="2">{{get_result}}</td>
+        </tr>
+        {% endif %}
+    </table>
+{% endif %}
+
+</body>
+</html>
