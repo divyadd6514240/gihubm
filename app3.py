@@ -1,8 +1,6 @@
-# pip install flask_mysqldb
 
 from flask import Flask,request,render_template
 from flask_mysqldb import MySQL
-
 app=Flask(__name__)
 
 
@@ -12,7 +10,7 @@ app.config['MYSQL_USER'] = 'root'
 app.config['MYSQL_PASSWORD'] ='Divya@8888'
 app.config['MYSQL_DB'] = 'connect'
 
-m= MySQL(app) 
+m=MySQL(app)
  
 
 @app.route("/add",methods=["GET","POST"])

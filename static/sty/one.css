@@ -1,0 +1,9 @@
+h1{
+    background-color: blueviolet;
+}
+
+.row{
+    display: flex;
+    flex-direction : row ;
+    margin: auto;
+}
